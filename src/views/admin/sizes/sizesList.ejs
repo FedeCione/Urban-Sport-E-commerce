@@ -1,0 +1,55 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Talles</h1>
+        <form class="search-form-inline" action="/admin/sizes/search" method="GET">
+          <div class="search-wrapper">
+            <input type="text" name="name" placeholder="Buscar talle…" />
+            <button type="submit"><i class="fas fa-search"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Talle</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% sizes.forEach(size => { %>
+            <tr>
+              <td><%= size.id %></td>
+              <td><%= size.name %></td>
+              <td class="actions-cell">
+                <a href="/admin/sizes/edit/<%= size.id %>?_method=PUT" class="btn-edit">
+                  <i class="fas fa-edit"></i> Editar
+                </a>
+                <form action="/admin/sizes/delete/<%= size.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar talle?')">
+                    <i class="fas fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total: <strong><%= sizes.length %></strong> talles</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

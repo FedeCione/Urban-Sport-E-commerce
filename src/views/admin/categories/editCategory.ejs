@@ -1,0 +1,27 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="form-card">
+        <h2>Editar Categoría</h2>
+        <form class="admin-form" action="/admin/categories/edit/<%= category.id %>?_method=PUT" method="POST">
+          <div class="form-group">
+            <label for="category-name">Nombre</label>
+            <input type="text" name="name" id="category-name" placeholder="Nombre de la categoría"
+                   value="<%= category.name %>" required />
+            <% if (locals.errors && errors.name) { %><span class="field-error"><%= errors.name.msg %></span><% } %>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-admin"><i class="fas fa-save"></i> Guardar</button>
+            <a href="/admin/categories" class="btn-admin-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

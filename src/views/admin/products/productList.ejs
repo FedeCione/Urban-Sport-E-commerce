@@ -1,0 +1,83 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Productos</h1>
+        <form class="search-form-inline" action="/admin/products/search" method="GET">
+          <div class="search-wrapper">
+            <input type="text" name="name" placeholder="Buscar producto…" />
+            <button type="submit"><i class="fas fa-search"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Marca</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Subcategoría</th>
+              <th>Color</th>
+              <th>Talle</th>
+              <th>Precio</th>
+              <th>Descuento</th>
+              <th>Visible</th>
+              <th>Stock</th>
+              <th>Imagen</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach(product => { %>
+            <tr>
+              <td><%= product.id %></td>
+              <td><%= product.name %></td>
+              <td><%= product.product_brand.name %></td>
+              <td><%= product.description %></td>
+              <td><%= product.subcategories.category.name %></td>
+              <td><%= product.subcategories.name %></td>
+              <td><%= product.colours[0].name %></td>
+              <td><%= product.sizes[0].name %></td>
+              <td>$<%= product.price %></td>
+              <td><%= product.discount %>%</td>
+              <td><%= product.visible == 1 ? 'Sí' : 'No' %></td>
+              <td><%= product.stock %></td>
+              <td>
+                <% arrayUrlImages.forEach(item => { %>
+                  <% if (item.productImageId === product.id) { %>
+                    <img src="<%= item.url %>" width="80" height="90" alt="<%= product.name %>" />
+                  <% } %>
+                <% }) %>
+              </td>
+              <td class="actions-cell">
+                <a href="/admin/products/edit/<%= product.id %>?_method=PUT" class="btn-edit">
+                  <i class="fas fa-edit"></i> Editar
+                </a>
+                <form action="/admin/products/delete/<%= product.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar producto?')">
+                    <i class="fas fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="14">Total: <strong><%= products.length %></strong> productos</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

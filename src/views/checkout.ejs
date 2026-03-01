@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <%- include("partials/head.ejs") %>
+  <link rel="stylesheet" href="/stylesheets/checkout.css" />
+
+  <body>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/darkMode.ejs") %>
+
+    <main class="checkout-main" id="main-dark">
+      <div class="checkout-container">
+        <h2 class="checkout-title">Finalizar Compra</h2>
+
+        <div class="checkout-layout">
+          <!-- Left: form -->
+          <div class="checkout-form-section">
+            <h3>Datos de envío</h3>
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <div class="form-group">
+                <label for="fullname">Nombre completo *</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Juan García" required />
+                <span class="field-error" id="err-fullname"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="juan@ejemplo.com" required />
+                <span class="field-error" id="err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Teléfono</label>
+                <input type="tel" id="phone" name="phone" placeholder="011 1234-5678" />
+              </div>
+              <div class="form-group">
+                <label for="address">Dirección *</label>
+                <input type="text" id="address" name="address" placeholder="Av. Corrientes 1234, CABA" required />
+                <span class="field-error" id="err-address"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">Ciudad *</label>
+                  <input type="text" id="city" name="city" placeholder="Buenos Aires" required />
+                  <span class="field-error" id="err-city"></span>
+                </div>
+                <div class="form-group">
+                  <label for="zip">Código Postal</label>
+                  <input type="text" id="zip" name="zip" placeholder="C1043" />
+                </div>
+              </div>
+
+              <h3 style="margin-top:24px;">Método de pago</h3>
+              <div class="payment-methods">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="card" checked />
+                  <span><i class="fas fa-credit-card"></i> Tarjeta de crédito / débito</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="transfer" />
+                  <span><i class="fas fa-university"></i> Transferencia bancaria</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cash" />
+                  <span><i class="fas fa-money-bill-wave"></i> Efectivo (pago en sucursal)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-confirm" id="btn-confirm">
+                <span id="btn-text">Confirmar pedido</span>
+                <span id="btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Procesando...</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: order summary -->
+          <div class="order-summary">
+            <h3>Resumen del pedido</h3>
+            <div id="summary-items">
+              <!-- filled by JS -->
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span id="summary-total-price">$0,00</span>
+            </div>
+            <div class="summary-shipping">
+              <i class="fas fa-truck"></i> Envío gratis a partir de $5000
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+    <script src="/javascripts/home.js"></script>
+    <script>
+      // Render order summary from localStorage
+      document.addEventListener('DOMContentLoaded', () => {
+        const cartItems = JSON.parse(localStorage.getItem('productsInCart')) || {};
+        const summaryItems = document.getElementById('summary-items');
+        const summaryTotal = document.getElementById('summary-total-price');
+        let total = 0;
+
+        Object.values(cartItems).forEach(item => {
+          const subtotal = parseFloat(item.price) * parseInt(item.quantity);
+          total += subtotal;
+          summaryItems.innerHTML += `
+            <div class="summary-item">
+              <img src="${item.image}" alt="${item.name}" class="summary-thumb" />
+              <div class="summary-item-info">
+                <span class="summary-item-name">${item.name}</span>
+                <span class="summary-item-qty">x${item.quantity}</span>
+              </div>
+              <span class="summary-item-price">$${subtotal.toFixed(2)}</span>
+            </div>
+          `;
+        });
+
+        summaryTotal.textContent = `$${total.toFixed(2)}`;
+
+        if (Object.keys(cartItems).length === 0) {
+          summaryItems.innerHTML = '<p style="color:#aaa;text-align:center;">No hay productos en el carrito</p>';
+        }
+      });
+
+      // Form submission
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Simple validation
+        let valid = true;
+        ['fullname','email','address','city'].forEach(field => {
+          const input = document.getElementById(field);
+          const errEl = document.getElementById('err-' + field);
+          if (!input.value.trim()) {
+            errEl.textContent = 'Este campo es obligatorio';
+            input.classList.add('input-error');
+            valid = false;
+          } else {
+            errEl.textContent = '';
+            input.classList.remove('input-error');
+          }
+        });
+
+        if (!valid) return;
+
+        // Show loading state
+        document.getElementById('btn-text').style.display = 'none';
+        document.getElementById('btn-loading').style.display = 'inline';
+        document.getElementById('btn-confirm').disabled = true;
+
+        // Mock payment — simulate 1.5s delay then redirect
+        setTimeout(() => {
+          localStorage.removeItem('productsInCart');
+          localStorage.removeItem('totalCost');
+          localStorage.removeItem('cartNumbers');
+          window.location.href = '/products/confirmacion';
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

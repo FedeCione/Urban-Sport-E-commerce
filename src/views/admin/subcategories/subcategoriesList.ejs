@@ -1,0 +1,61 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Subcategorías</h1>
+        <form class="search-form-inline" action="/admin/subcategories/search" method="GET">
+          <div class="search-wrapper">
+            <input type="text" name="name" placeholder="Buscar subcategoría…" />
+            <button type="submit"><i class="fas fa-search"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% subcategories.forEach(subcategory => { %>
+            <tr>
+              <td><%= subcategory.id %></td>
+              <td><%= subcategory.name %></td>
+              <td>
+                <% categories.forEach(category => { %>
+                  <% if (category.id == subcategory.categoryId) { %><%= category.name %><% } %>
+                <% }) %>
+              </td>
+              <td class="actions-cell">
+                <a href="/admin/subcategories/edit/<%= subcategory.id %>?_method=PUT" class="btn-edit">
+                  <i class="fas fa-edit"></i> Editar
+                </a>
+                <form action="/admin/subcategories/delete/<%= subcategory.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar subcategoría?')">
+                    <i class="fas fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Total: <strong><%= subcategories.length %></strong> subcategorías</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

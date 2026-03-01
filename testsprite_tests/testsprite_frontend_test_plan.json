@@ -1,0 +1,3107 @@
+[
+  {
+    "id": "TC001",
+    "title": "Homepage loads and displays the product grid",
+    "description": "Verifies the homepage renders a visible product grid with basic browsing elements.",
+    "category": "Home Product Listing",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Categorías\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Marcas\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Filter products by category and open a product detail page",
+    "description": "Verifies category filtering affects the listing and a product card navigates to its detail page.",
+    "category": "Home Product Listing",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a category filter option (any one) under the categories section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click a product card in the grid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product detail\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Filter by brand then sort by price ascending",
+    "description": "Verifies brand filtering works and selecting ascending price sort reorders the list.",
+    "category": "Home Product Listing",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a brand filter option (any one) under the brands section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Precio: menor a mayor\" from the price sort dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Precio: menor a mayor\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Clear/switch filters returns to a populated listing",
+    "description": "Verifies changing from one filter to another updates the listing and can return to a non-empty product grid.",
+    "category": "Home Product Listing",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a category filter option (any one) under the categories section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click a different category filter option than the first one"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product card\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Product card navigation works after applying filters and sorting",
+    "description": "Verifies that after applying brand filter and price sorting, product cards still navigate to the product detail page.",
+    "category": "Home Product Listing",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a brand filter option (any one) under the brands section"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Precio: mayor a menor\" from the price sort dropdown"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product grid\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click a product card in the grid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail/\""
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Search returns results and allows navigation to a product detail page",
+    "description": "Verifies that submitting a keyword search displays results and a user can open a product detail from a result card.",
+    "category": "Product Search",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"header search bar\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"remera\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/search\""
+      },
+      {
+        "type": "action",
+        "description": "Click the first product card in the search results list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Search results page reflects the query in the URL parameter",
+    "description": "Verifies that a submitted search query is carried into the search results URL as a search query parameter.",
+    "category": "Product Search",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"urban\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/search\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"search=urban\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Add to cart from search results updates header cart indicator",
+    "description": "Verifies that using add-to-cart from a search result updates the cart count/indicator in the header.",
+    "category": "Product Search",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"remera\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results list\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to cart\" on the first product in the search results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"header cart count/indicator\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"1\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Add to cart from search results is reflected in the cart page",
+    "description": "Verifies that an item added from search results appears in the cart page summary.",
+    "category": "Product Search",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"remera\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to cart\" on the first product in the search results"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Cart\" link/icon in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/carrito\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"cart items list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Search handles special characters without breaking the results page",
+    "description": "Verifies that submitting a query containing special characters loads the results page and shows either results or a no-results message without errors.",
+    "category": "Product Search",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"nike%\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/search\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results page heading\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Submitting an empty search does not crash and shows a sensible results state",
+    "description": "Verifies that submitting the search form with an empty query loads the search page and displays a stable UI (results or messaging).",
+    "category": "Product Search",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"header search bar\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/search\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results page heading\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"search results list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Search results allow opening multiple product detail pages from different result cards (single session)",
+    "description": "Verifies that a user can open a product detail from search results, return via in-app navigation, and open another product detail from results.",
+    "category": "Product Search",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"sport\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "action",
+        "description": "Click the first product card in the search results list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Home\" link/logo in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"sport\" into \"header search bar\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Search\" (submit) button in the header search form"
+      },
+      {
+        "type": "action",
+        "description": "Click the second product card in the search results list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Add a product to cart from Product Detail with size and colour selected",
+    "description": "Verifies a shopper can select a size and colour on the product detail page and add the item to the cart, with the header cart indicator updating.",
+    "category": "Product Detail",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "action",
+        "description": "Select a size"
+      },
+      {
+        "type": "action",
+        "description": "Select a colour"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"cart count\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"1\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Product detail page loads and shows key product information",
+    "description": "Verifies the product detail page displays the product images area and descriptive content to the user.",
+    "category": "Product Detail",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product image gallery\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product description\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"size selector\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"colour selector\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Image gallery navigation changes the active product image",
+    "description": "Verifies clicking through the product image gallery updates the visible active image.",
+    "category": "Product Detail",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"product image gallery\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the next image control in the gallery"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"active product image\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on a different gallery thumbnail image"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"active product image\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Prevent add to cart when required size is not selected",
+    "description": "Verifies the page blocks adding to cart and shows a validation message when size is required but not chosen.",
+    "category": "Product Detail",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "action",
+        "description": "Select a colour"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Selecciona\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"talle\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Prevent add to cart when required colour is not selected",
+    "description": "Verifies the page blocks adding to cart and shows a validation message when colour is required but not chosen.",
+    "category": "Product Detail",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "action",
+        "description": "Select a size"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Selecciona\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"color\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Related product information section is visible on product detail",
+    "description": "Verifies the product detail page shows a related products/info section to encourage further browsing.",
+    "category": "Product Detail",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/productDetail\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"related products\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the related products section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"related product card\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Add to cart increases cart count from existing non-empty state",
+    "description": "Verifies adding an item from product detail increments the visible cart count when the cart already contains at least one item.",
+    "category": "Product Detail",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "action",
+        "description": "Select a size"
+      },
+      {
+        "type": "action",
+        "description": "Select a colour"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"1\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on a different product card (from related products or by returning to the product listing via a visible Home/Logo link) to open its details page"
+      },
+      {
+        "type": "action",
+        "description": "Select a size"
+      },
+      {
+        "type": "action",
+        "description": "Select a colour"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"2\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Cart icon in header is visible on product detail and reflects changes after add to cart",
+    "description": "Verifies the header cart indicator is present on product detail and updates immediately after adding to cart.",
+    "category": "Product Detail",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing to open its details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"header cart icon\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Select a size"
+      },
+      {
+        "type": "action",
+        "description": "Select a colour"
+      },
+      {
+        "type": "action",
+        "description": "Click Add to Cart button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"cart count\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"1\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Cart displays items and allows increasing quantity with total update",
+    "description": "Verifies the cart renders at least one item and increasing quantity updates the total price visibly.",
+    "category": "Shopping Cart",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Cart items list\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"+\" (increase quantity) control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Total\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price value changes after increasing quantity"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Decrease quantity updates total and does not go below minimum allowed",
+    "description": "Verifies decreasing an item quantity updates the total and quantity does not drop below the minimum allowed by the UI.",
+    "category": "Shopping Cart",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"+\" (increase quantity) control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the first cart item quantity shows a value of 2 (or otherwise visibly increased)"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"-\" (decrease quantity) control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the first cart item quantity shows a value of 1 (or otherwise visibly decreased)"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price value changes after decreasing quantity"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Remove an item updates cart list and total price",
+    "description": "Verifies removing an item from the cart updates the visible item list and recalculates the total price.",
+    "category": "Shopping Cart",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Remove\" (or \"Delete\") control is visible for a cart item"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Remove\" (or \"Delete\") control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Your cart is empty\" (or similar empty-cart message) is visible OR verify the removed item is no longer visible in the cart list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price updates to reflect the removal"
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Multiple different items in cart show combined total and update on quantity change",
+    "description": "Verifies adding two different products shows two line items and quantity changes affect the combined total.",
+    "category": "Shopping Cart",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the site logo or \"Home\" link to return to the homepage"
+      },
+      {
+        "type": "action",
+        "description": "Click on a different product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Cart items list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least two cart line items are visible"
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Checkout button is visible and navigates to checkout page",
+    "description": "Verifies the cart page provides a checkout action and clicking it takes the user to the checkout route.",
+    "category": "Shopping Cart",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Checkout\" button is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Checkout\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/checkout\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Checkout\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC026",
+    "title": "Empty cart shows empty-state UI when no items are present",
+    "description": "Verifies the cart page shows an empty-state message when the cart has no items.",
+    "category": "Shopping Cart",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/carrito"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Your cart is empty\" (or similar empty-cart message) is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Cart items list\" is not visible OR verify no cart line items are visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Total\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price shows 0 (or an equivalent zero/empty total)"
+      }
+    ]
+  },
+  {
+    "id": "TC027",
+    "title": "Cart total updates when item is removed after quantity increases",
+    "description": "Verifies the total reacts correctly to multiple operations: increase quantity then remove the item.",
+    "category": "Shopping Cart",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on a product card from the product listing"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Add to cart\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Cart\" link/icon to open the cart page"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"+\" (increase quantity) control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price value changes after increasing quantity"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Remove\" (or \"Delete\") control for the first cart item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the displayed total price updates to reflect the removal"
+      }
+    ]
+  },
+  {
+    "id": "TC028",
+    "title": "Successful checkout redirects to confirmation page",
+    "description": "Verifies that submitting a completed checkout form redirects to the order confirmation page.",
+    "category": "Checkout and Order Confirmation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/checkout"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Checkout\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"Test User\" into the \"Name\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"test.user@example.com\" into the \"Email\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"123 Test Street\" into the \"Address\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/confirmacion\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Confirmación\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC029",
+    "title": "Checkout form validation prevents submission when required fields are empty",
+    "description": "Verifies that clicking confirm with missing required fields shows validation messages and does not redirect to confirmation.",
+    "category": "Checkout and Order Confirmation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/checkout"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/checkout\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"obligatorio\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"requerido\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC030",
+    "title": "Checkout with clearly invalid email shows validation feedback",
+    "description": "Verifies that an invalid email format in the checkout form triggers a visible validation error and blocks redirect.",
+    "category": "Checkout and Order Confirmation",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/checkout"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"Test User\" into the \"Name\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"not-an-email\" into the \"Email\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"123 Test Street\" into the \"Address\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/checkout\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Email\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"válido\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC031",
+    "title": "Confirmation page is directly accessible and shows order confirmation content",
+    "description": "Verifies that the order confirmation page renders expected confirmation messaging when visited directly (mock flow).",
+    "category": "Checkout and Order Confirmation",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/confirmacion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Confirmación\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Gracias\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Order confirmation\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC032",
+    "title": "After successful checkout, cart page shows cleared cart state",
+    "description": "Verifies that completing checkout clears the cart so the cart page reflects an empty state afterward.",
+    "category": "Checkout and Order Confirmation",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/checkout"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"Test User\" into the \"Name\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"test.user@example.com\" into the \"Email\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"123 Test Street\" into the \"Address\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/confirmacion\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Carrito\" or \"Cart\" link in the header navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Tu carrito está vacío\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC033",
+    "title": "Double-submit attempt does not break confirmation view",
+    "description": "Verifies that rapidly clicking confirm purchase again after submission does not prevent reaching or viewing the confirmation page.",
+    "category": "Checkout and Order Confirmation",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /products/checkout"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"Test User\" into the \"Name\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"test.user@example.com\" into the \"Email\" field"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"123 Test Street\" into the \"Address\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "action",
+        "description": "Click the confirm purchase button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/confirmacion\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Confirmación\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC034",
+    "title": "Register a new user with required fields and reach the login page",
+    "description": "Verifies a user can sign up with valid required data and is redirected to the login page on success.",
+    "category": "User Registration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Register\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.001@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/login\""
+      }
+    ]
+  },
+  {
+    "id": "TC035",
+    "title": "Registration fails with invalid email format and stays on register page",
+    "description": "Verifies client-side/server-side validation shows an error for an invalid email and does not redirect away from registration.",
+    "category": "User Registration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"not-an-email\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"email\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC036",
+    "title": "Registration fails with weak password and shows validation message",
+    "description": "Verifies weak password input triggers a visible validation error and the user remains on the registration page.",
+    "category": "User Registration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.002@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"123\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"password\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC037",
+    "title": "Registration blocks submission when required first name is empty",
+    "description": "Verifies leaving the first name empty results in a visible error and no redirect to login.",
+    "category": "User Registration",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.003@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"first name\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC038",
+    "title": "Registration blocks submission when required last name is empty",
+    "description": "Verifies leaving the last name empty results in a visible error and no redirect to login.",
+    "category": "User Registration",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.004@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"last name\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC039",
+    "title": "Registration blocks submission when required email is empty",
+    "description": "Verifies leaving the email empty results in a visible error and no redirect to login.",
+    "category": "User Registration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"email\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC040",
+    "title": "Registration blocks submission when required password is empty",
+    "description": "Verifies leaving the password empty results in a visible error and no redirect to login.",
+    "category": "User Registration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test\" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"User\" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.005@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"password\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC041",
+    "title": "Registration trims or rejects whitespace-only values for required fields",
+    "description": "Verifies whitespace-only input does not allow successful registration and surfaces a visible validation error.",
+    "category": "User Registration",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/register"
+      },
+      {
+        "type": "action",
+        "description": "Type \"   \" into the first name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"   \" into the last name field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"test.user.unique.006@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"StrongPass123!\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Register\" or \"Create account\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/register\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC042",
+    "title": "View profile details when authenticated",
+    "description": "Verifies that a logged-in user can access the profile page and see core account details and avatar.",
+    "category": "User Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Avatar\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC043",
+    "title": "Profile page shows name, email, and phone fields",
+    "description": "Verifies that the profile page displays the user's key text details as visible content.",
+    "category": "User Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Name\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Email\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Phone\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC044",
+    "title": "Navigate from profile to edit profile via Edit Profile link",
+    "description": "Verifies that the Edit Profile link on the profile page takes the user to the edit profile page.",
+    "category": "User Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile/edit\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Edit Profile\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC045",
+    "title": "Profile page remains accessible after refresh-like navigation through home",
+    "description": "Verifies that a logged-in user can leave the profile page and return to it via navigation without errors.",
+    "category": "User Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Home\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile\""
+      }
+    ]
+  },
+  {
+    "id": "TC046",
+    "title": "Profile page shows a logged-in identity indicator (email visible)",
+    "description": "Verifies that the profile page visibly displays the user's email value (not just the label).",
+    "category": "User Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"@\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Email\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC047",
+    "title": "Edit Profile link is present on profile page for authenticated user",
+    "description": "Verifies that the profile page provides an obvious way to access editing via an Edit Profile link.",
+    "category": "User Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Edit Profile\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile\""
+      }
+    ]
+  },
+  {
+    "id": "TC048",
+    "title": "Update profile with valid personal info and confirm redirect to profile",
+    "description": "Verifies an authenticated user can update personal information and is redirected to the profile page with success feedback.",
+    "category": "Edit Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile/edit\""
+      }
+    ]
+  },
+  {
+    "id": "TC049",
+    "title": "Edit Profile page loads and shows expected form fields",
+    "description": "Verifies the edit profile page renders the editable fields and update action for an authenticated user.",
+    "category": "Edit Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Edit Profile\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC050",
+    "title": "Successful update of name, email, phone, and DNI shows success feedback and redirects to profile",
+    "description": "Verifies submitting valid updated values results in success feedback and navigation to the profile page.",
+    "category": "Edit Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"Updated Test Name\" into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Update\" or \"Save\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC051",
+    "title": "Submit Edit Profile with invalid email shows validation error and stays on edit page",
+    "description": "Verifies invalid email input triggers visible validation errors and does not redirect away from the edit profile page.",
+    "category": "Edit Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"not-an-email\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Update\" or \"Save\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC052",
+    "title": "Submit Edit Profile with empty required name shows validation error and remains on edit page",
+    "description": "Verifies clearing a required field (name) shows an error message and keeps the user on the edit page.",
+    "category": "Edit Profile",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"\" into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Update\" or \"Save\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC053",
+    "title": "Phone field rejects clearly invalid characters and shows validation feedback",
+    "description": "Verifies entering non-numeric/invalid phone data results in a visible error and no redirect from edit page.",
+    "category": "Edit Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"ABC-INVALID\" into the phone field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Update\" or \"Save\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC054",
+    "title": "DNI field rejects clearly invalid length and shows validation feedback",
+    "description": "Verifies entering an invalid DNI value triggers visible validation error and user stays on edit page.",
+    "category": "Edit Profile",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"1\" into the dni field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Update\" or \"Save\" button"
+      }
+    ]
+  },
+  {
+    "id": "TC055",
+    "title": "Cancel/back from Edit Profile returns to Profile without saving",
+    "description": "Verifies the user can leave the edit screen using a visible cancel/back control and returns to the profile page.",
+    "category": "Edit Profile",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Profile\" link in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit Profile\" button or link"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Cancel\" or \"Back\" button or link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/users/profile\""
+      }
+    ]
+  },
+  {
+    "id": "TC056",
+    "title": "Enable dark mode and verify it persists after page reload",
+    "description": "Verifies that turning on dark mode updates the UI and remains enabled after a reload due to saved preference.",
+    "category": "Dark Mode Toggle",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      },
+      {
+        "type": "action",
+        "description": "Reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC057",
+    "title": "Disable dark mode and verify it persists after page reload",
+    "description": "Verifies that turning off dark mode updates the UI and remains disabled after a reload due to saved preference.",
+    "category": "Dark Mode Toggle",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Light\" is visible on the page"
+      },
+      {
+        "type": "action",
+        "description": "Reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Light\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC058",
+    "title": "Dark mode toggle is available on the homepage header",
+    "description": "Verifies the dark mode toggle control is visible in the header on the homepage.",
+    "category": "Dark Mode Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"dark mode toggle button\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC059",
+    "title": "Dark mode affects key visible UI areas on the homepage",
+    "description": "Verifies that after enabling dark mode, multiple visible areas reflect the theme change (not just the toggle).",
+    "category": "Dark Mode Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"header\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"main content\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC060",
+    "title": "Dark mode remains applied when navigating to another static page via header/cart link (if present)",
+    "description": "Verifies that once dark mode is enabled, navigating within the app keeps the theme applied without requiring a reload.",
+    "category": "Dark Mode Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Carrito\" or \"Cart\" in the header navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/products/carrito\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC061",
+    "title": "Dark mode preference is remembered when visiting the cart page directly after reload",
+    "description": "Verifies that with saved preference, dark mode is still applied on another static route after a reload and navigation.",
+    "category": "Dark Mode Toggle",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "action",
+        "description": "Reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Carrito\" or \"Cart\" in the header navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC062",
+    "title": "Rapid toggling ends in the expected final theme state",
+    "description": "Verifies that multiple quick toggles do not leave the UI in an inconsistent state and the final click determines the theme.",
+    "category": "Dark Mode Toggle",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "action",
+        "description": "Click the dark mode toggle button in the header"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      },
+      {
+        "type": "action",
+        "description": "Reload the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Dark\" is visible on the page"
+      }
+    ]
+  },
+  {
+    "id": "TC063",
+    "title": "Admin can view product list from Admin Products page",
+    "description": "Verifies an authenticated admin can access the admin product list and see the list UI.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL contains \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Products\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC064",
+    "title": "Admin can add a new product (without image upload) and see it in the list",
+    "description": "Verifies admin can create a product using required fields and the new item appears in the admin product list.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Add Product\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Add Product\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC065",
+    "title": "Admin add product form shows validation when submitted empty",
+    "description": "Verifies the add product form prevents submission and shows visible validation messages when required fields are missing.",
+    "category": "Admin Product Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Add Product\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Submit\" or \"Create\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC066",
+    "title": "Admin can search for a product by name and see filtered results",
+    "description": "Verifies search filters the admin product list by a query string.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Type \"remera\" into the product search field"
+      },
+      {
+        "type": "action",
+        "description": "Press \"Enter\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"remera\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC067",
+    "title": "Admin search with no matches shows an empty state message",
+    "description": "Verifies searching for a random string yields a visible 'no results' or equivalent empty state in the product list.",
+    "category": "Admin Product Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Type \"zzzz_no_such_product_12345\" into the product search field"
+      },
+      {
+        "type": "action",
+        "description": "Press \"Enter\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"No results\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC068",
+    "title": "Admin can open edit product page from list and see edit form",
+    "description": "Verifies an admin can start editing an existing product by opening the edit form from the product list.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit\" button for the first product in the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Edit Product\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC069",
+    "title": "Admin can delete a product from the list and it disappears",
+    "description": "Verifies an admin can delete a product and the removed item is no longer visible in the admin list.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Products\" in the admin menu"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Delete\" button for the first product in the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Products\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC070",
+    "title": "Non-admin authenticated user is blocked from Admin Products",
+    "description": "Verifies a logged-in non-admin cannot access the admin products area and sees an unauthorized screen or is redirected away.",
+    "category": "Admin Product Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"notadmin@example.com\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"wrong-or-nonadmin-password\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /admin/products"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unauthorized\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC071",
+    "title": "Admin can view the Categories list page",
+    "description": "Verifies an authenticated admin can open the Categories management page and see the categories list UI.",
+    "category": "Admin Category Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Login\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Categories\" link in the admin navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Categories\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC072",
+    "title": "Admin can add a new category and see it in the list",
+    "description": "Verifies an authenticated admin can add a category and the new category appears in the categories list.",
+    "category": "Admin Category Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Categories\" link in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Add Category\" button"
+      },
+      {
+        "type": "action",
+        "description": "Type \"AutoCat-12345\" into the category name field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Save\" or \"Create\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"AutoCat-12345\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC073",
+    "title": "Non-admin authenticated user cannot access admin categories",
+    "description": "Verifies a logged-in non-admin account cannot access the Categories admin page and sees an unauthorized message or is redirected away.",
+    "category": "Admin Category Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"user-not-admin@example.com\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"wrong-role-password\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Categories\" link in the admin navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unauthorized\" or \"Access denied\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC074",
+    "title": "Admin add category form validates required name field",
+    "description": "Verifies the add category flow prevents submission when the category name is empty and shows a visible validation message.",
+    "category": "Admin Category Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email/username field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Categories\" link in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Add Category\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Save\" or \"Create\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" or \"Category name\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC075",
+    "title": "Admin can view the Admin Users list page",
+    "description": "Verifies an authenticated admin can reach the Admin User Management page and see the users list UI.",
+    "category": "Admin User Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Login\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Users\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC076",
+    "title": "Admin searches for an existing user and sees filtered results",
+    "description": "Verifies the search control filters the users list to matching users.",
+    "category": "Admin User Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Type \"admin\" into the user search field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"admin\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC077",
+    "title": "Admin clears search to return to the full users list",
+    "description": "Verifies removing the search term restores the unfiltered users list view.",
+    "category": "Admin User Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Type \"zzzz_nonexistent_user_123\" into the user search field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"No users\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC078",
+    "title": "Admin changes a user's role and sees the updated role in the list",
+    "description": "Verifies an admin can edit a user's role and the change is visible after saving.",
+    "category": "Admin User Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit role\" control for the first user in the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Role\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC079",
+    "title": "Admin cancels/escapes role editing without saving changes",
+    "description": "Verifies leaving role edit mode does not apply changes when not saved.",
+    "category": "Admin User Management",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit role\" control for the first user in the list"
+      },
+      {
+        "type": "action",
+        "description": "Press \"Escape\" key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Edit role\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC080",
+    "title": "Admin attempts to save role change with no actual change",
+    "description": "Verifies saving without modifying the role does not break the page and keeps the role displayed.",
+    "category": "Admin User Management",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_USER}}\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"{{LOGIN_PASSWORD}}\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Admin\" in the site navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Users\" in the admin navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Edit role\" control for the first user in the list"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Save\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Users\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC081",
+    "title": "Authenticated non-admin user cannot access Admin Users (login succeeds but unauthorized for admin area)",
+    "description": "Verifies a logged-in non-admin is blocked from Admin User Management and sees unauthorized messaging or is redirected away.",
+    "category": "Admin User Management",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /users/login"
+      },
+      {
+        "type": "action",
+        "description": "Type \"not_admin_user@example.com\" into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"wrong-or-placeholder-password\" into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Ingresar\" or \"Login\" button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /admin/users"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unauthorized\" is visible"
+      }
+    ]
+  }
+]

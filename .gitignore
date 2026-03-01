@@ -1,0 +1,44 @@
+# ── Dependencies ─────────────────────────────────────────────────────
+node_modules/
+
+# ── Environment ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.example.env
+
+# ── Logs ─────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Runtime ──────────────────────────────────────────────────────────
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ── Build output ─────────────────────────────────────────────────────
+dist/
+build/
+
+# ── OS artifacts ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── User-uploaded images (runtime, not source) ────────────────────────
+public/images/users/
+
+# ── Test runner temp output ───────────────────────────────────────────
+testsprite_tests/tmp/

@@ -1,0 +1,128 @@
+/* ── Site Footer ─────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--surface-1);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-2xl) 0 var(--space-lg);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+.footer-col h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  margin-bottom: var(--space-md);
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+.footer-col h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--brand);
+}
+
+.footer-col ul li {
+  margin-bottom: var(--space-sm);
+}
+
+.footer-col ul li a {
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--ink-1); }
+
+/* Brand column */
+.footer-brand .footer-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: var(--space-md);
+}
+
+.footer-brand p {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  max-width: 240px;
+}
+
+/* Newsletter column */
+.footer-newsletter .newsletter-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--brand);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.footer-newsletter .newsletter-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink-1);
+  font-size: 0.9rem;
+  font-family: var(--font-roboto);
+  padding: var(--space-sm) 0;
+}
+.footer-newsletter .newsletter-form input::placeholder { color: var(--ink-3); }
+
+.footer-newsletter .newsletter-form button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 1.1rem;
+  padding: 0 var(--space-sm);
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+.footer-newsletter .newsletter-form button:hover { color: var(--brand); }
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+}
+.footer-bottom p {
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (min-width: 576px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; }
+}
+
+/* ── Light theme overrides ───────────────────────────────────────── */
+body.light .site-footer {
+  background: #f4f6f9;
+  border-top-color: #e0e0e0;
+}
+body.light .footer-brand .footer-logo { filter: none; }
+body.light .footer-brand p { color: #888; }
+body.light .footer-col ul li a { color: #666; }
+body.light .footer-col ul li a:hover { color: #252525; }
+body.light .footer-newsletter .newsletter-form input { color: #252525; }
+body.light .footer-newsletter .newsletter-form button { color: #888; }
+body.light .footer-bottom p { color: #999; }
+body.light .footer-bottom { border-top-color: #ddd; }

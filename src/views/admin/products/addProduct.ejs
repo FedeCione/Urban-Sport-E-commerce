@@ -1,0 +1,158 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="form-card">
+        <h2>Agregar Producto</h2>
+        <form class="admin-form" action="/admin/products/add" method="POST" enctype="multipart/form-data" id="form">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productName">Nombre</label>
+              <input type="text" name="name" id="productName" placeholder="Nombre del producto"
+                     value="<%= locals.old && old.name ? old.name : '' %>" />
+              <% if (locals.errors && errors.name) { %><span class="field-error"><%= errors.name.msg %></span><% } %>
+              <span id="errorName" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="product-brand">Marca</label>
+              <select name="brandId" id="product-brand">
+                <option selected hidden value="">Seleccionar marca</option>
+                <% brands.forEach(brand => { %>
+                  <option value="<%= brand.id %>" <%= locals.old && old.brandId == brand.id ? 'selected' : '' %>>
+                    <%= brand.name %>
+                  </option>
+                <% }) %>
+              </select>
+              <% if (locals.errors && errors.brandId) { %><span class="field-error"><%= errors.brandId.msg %></span><% } %>
+              <span id="errorBrand" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="product-description">Descripción</label>
+            <input type="text" name="description" id="product-description" placeholder="Descripción del producto"
+                   value="<%= locals.old && old.description ? old.description : '' %>" />
+            <% if (locals.errors && errors.description) { %><span class="field-error"><%= errors.description.msg %></span><% } %>
+            <span id="errorDescription" class="field-error"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category-product">Categoría</label>
+              <select name="categoryId" id="category-product" class="categorySelect">
+                <option selected hidden value="">Seleccionar categoría</option>
+                <% locals.categories.forEach(category => { %>
+                  <option value="<%= category.id %>" <%= locals.old && old.categoryId == category.id ? 'selected' : '' %>>
+                    <%= category.name %>
+                  </option>
+                <% }) %>
+              </select>
+              <% if (locals.errors && errors.categoryId) { %><span class="field-error"><%= errors.categoryId.msg %></span><% } %>
+              <span id="errorCategory" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="subcategoria-producto">Subcategoría</label>
+              <select name="subcategoryId" id="subcategoria-producto" class="subcategorySelect">
+                <option selected hidden value="">Seleccionar subcategoría</option>
+                <% if (locals.old && old.subcategoryId) { %>
+                  <% let subcategoriesFiltered = subcategories.filter(s => old.categoria == s.categories_id) %>
+                  <% subcategoriesFiltered.forEach(subcategory => { %>
+                    <option value="<%= subcategory.id %>" <%= old.subcategoryId == subcategory.id ? 'selected' : '' %>>
+                      <%= subcategory.name %>
+                    </option>
+                  <% }) %>
+                <% } %>
+              </select>
+              <% if (locals.errors && errors.subcategoryId) { %><span class="field-error"><%= errors.subcategoryId.msg %></span><% } %>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="colour-product">Color</label>
+              <select name="colour" id="colour-product">
+                <option value="">Seleccionar color</option>
+                <% colours.forEach(colour => { %>
+                  <option value="<%= colour.id %>" <%= locals.old && old.colour == colour.id ? 'selected' : '' %>>
+                    <%= colour.name %>
+                  </option>
+                <% }) %>
+              </select>
+              <% if (locals.errors && errors.colour) { %><span class="field-error"><%= errors.colour.msg %></span><% } %>
+              <span id="errorColour" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="size-product">Talle</label>
+              <select name="sizeId" id="size-product">
+                <option selected hidden value="">Seleccionar talle</option>
+                <% locals.sizes.forEach(size => { %>
+                  <option value="<%= size.id %>" <%= locals.old && old.sizeId == size.id ? 'selected' : '' %>>
+                    <%= size.name %>
+                  </option>
+                <% }) %>
+              </select>
+              <% if (locals.errors && errors.sizeId) { %><span class="field-error"><%= errors.sizeId.msg %></span><% } %>
+              <span id="errorSize" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="price-product">Precio</label>
+              <input type="number" name="price" id="price-product" placeholder="Precio del producto"
+                     value="<%= locals.old && old.price ? old.price : '' %>" />
+              <% if (locals.errors && errors.price) { %><span class="field-error"><%= errors.price.msg %></span><% } %>
+              <span id="errorPrice" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="product-discount">Descuento (%)</label>
+              <input type="number" name="discount" id="product-discount" placeholder="0"
+                     value="<%= locals.old && old.discount ? old.discount : '' %>" />
+              <% if (locals.errors && errors.discount) { %><span class="field-error"><%= errors.discount.msg %></span><% } %>
+              <span id="errorDiscount" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stock">Stock</label>
+              <input type="number" name="stock" id="stock" placeholder="Stock disponible"
+                     value="<%= locals.old && old.stock ? old.stock : '' %>" />
+              <% if (locals.errors && errors.stock) { %><span class="field-error"><%= errors.stock.msg %></span><% } %>
+              <span id="errorStock" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="producto-visible">Visible</label>
+              <select name="visible" id="producto-visible">
+                <option value="1">Sí</option>
+                <option value="0">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="images-files">Imágenes</label>
+            <input type="file" name="image" id="images-files" multiple accept="image/*" />
+            <% if (locals.errors && errors.image) { %><span class="field-error"><%= errors.image.msg %></span><% } %>
+            <span id="errorImage" class="field-error"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-admin" id="guardar">
+              <i class="fas fa-save"></i> Guardar Producto
+            </button>
+            <a href="/admin/products" class="btn-admin-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="/javascripts/adminCategories.js"></script>
+<script src="/javascripts/validationProduct.js"></script>
+</body>
+</html>

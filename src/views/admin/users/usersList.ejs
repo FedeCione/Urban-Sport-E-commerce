@@ -1,0 +1,82 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Usuarios</h1>
+        <form class="search-form-inline" action="/admin/users/search" method="GET">
+          <div class="search-wrapper">
+            <input type="text" name="email" placeholder="Buscar por email…" />
+            <button type="submit"><i class="fas fa-search"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Dirección</th>
+              <th>Rol</th>
+              <th>Provincia</th>
+              <th>Ciudad</th>
+              <th>Avatar</th>
+              <th>DNI</th>
+              <th>Cód. Postal</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(user => { %>
+            <tr>
+              <td><%= user.id %></td>
+              <td><%= user.firstName %></td>
+              <td><%= user.lastName %></td>
+              <td><%= user.email %></td>
+              <td><%= user.phone %></td>
+              <td><%= user.address %></td>
+              <td><%= user.roleId == 1 ? 'Administrador' : 'Usuario' %></td>
+              <td><%= user.province %></td>
+              <td><%= user.city %></td>
+              <td>
+                <% arrayUrlImages.forEach(item => { %>
+                  <% if (item.userImageId === user.id) { %>
+                    <img src="<%= item.url %>" width="56" height="56" alt="<%= user.firstName %>"
+                         style="border-radius:50%;object-fit:cover" />
+                  <% } %>
+                <% }) %>
+              </td>
+              <td><%= user.dni %></td>
+              <td><%= user.postalcode %></td>
+              <td class="actions-cell">
+                <a href="/admin/users/edit/<%= user.id %>?_method=PUT" class="btn-edit">
+                  <i class="fas fa-edit"></i> Editar Rol
+                </a>
+                <form action="/admin/users/delete/<%= user.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar usuario?')">
+                    <i class="fas fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="13">Total: <strong><%= users.length %></strong> usuarios</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

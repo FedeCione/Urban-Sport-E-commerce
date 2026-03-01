@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<script src="/javascripts/home.js" defer></script>
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <%- include("partials/banner-one") %>
+
+  <main id="main-dark">
+    <!-- Filter bar -->
+    <form class="filter-bar container" action="/" method="get">
+      <select name="category">
+        <option value="">Todas las categorías</option>
+        <% if (typeof allCategories !== 'undefined') { %>
+          <% allCategories.forEach(cat => { %>
+            <option value="<%= cat.name %>" <%= filters && filters.category === cat.name ? 'selected' : '' %>>
+              <%= cat.name %>
+            </option>
+          <% }) %>
+        <% } %>
+      </select>
+
+      <select name="brand">
+        <option value="">Todas las marcas</option>
+        <% if (typeof brands !== 'undefined') { %>
+          <% brands.forEach(b => { %>
+            <option value="<%= b.name %>" <%= filters && filters.brand === b.name ? 'selected' : '' %>>
+              <%= b.name %>
+            </option>
+          <% }) %>
+        <% } %>
+      </select>
+
+      <select name="sort">
+        <option value="">Ordenar por</option>
+        <option value="price_asc"  <%= filters && filters.sort === 'price_asc'  ? 'selected' : '' %>>Precio: menor a mayor</option>
+        <option value="price_desc" <%= filters && filters.sort === 'price_desc' ? 'selected' : '' %>>Precio: mayor a menor</option>
+      </select>
+
+      <button type="submit" class="btn btn-accent">Filtrar</button>
+      <a href="/" class="btn btn-dark btn-clear">Limpiar</a>
+    </form>
+
+    <%- include("partials/productMain.ejs") %>
+
+    <!-- Social media -->
+    <div class="social-media">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-square"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <%- include("partials/head.ejs") %>
+  <link rel="stylesheet" href="/stylesheets/checkout.css" />
+
+  <body>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/darkMode.ejs") %>
+
+    <main class="checkout-main" id="main-dark">
+      <div class="confirmation-container">
+        <div class="confirmation-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>¡Pedido confirmado!</h2>
+        <p class="confirmation-msg">
+          Gracias por tu compra. Recibirás un email con los detalles del pedido.
+        </p>
+        <div class="confirmation-actions">
+          <a href="/" class="btn-confirm" style="text-decoration:none;display:inline-block;">
+            <i class="fas fa-home"></i> Volver al inicio
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+    <script src="/javascripts/home.js"></script>
+  </body>
+</html>

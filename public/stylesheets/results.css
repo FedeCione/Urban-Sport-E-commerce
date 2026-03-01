@@ -1,0 +1,48 @@
+/* ── Search results — reuses home grid ───────────────────────────── */
+@import url('/stylesheets/home.css');
+
+.results-header {
+  padding: var(--space-lg) var(--space-md) var(--space-sm);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.results-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.results-header h2 strong {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.no-results {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+.no-results i {
+  font-size: 3rem;
+  color: var(--ink-4);
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.no-results h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: var(--space-md);
+}
+
+/* ── Light theme overrides ───────────────────────────────────────── */
+#main-dark.light .results-header h2 { color: #555; }
+#main-dark.light .no-results i { color: #ddd; }
+#main-dark.light .no-results h3 { color: #555; }

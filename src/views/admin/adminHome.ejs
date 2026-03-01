@@ -1,0 +1,33 @@
+<%- include("partials/head.ejs") %>
+<body>
+<%- include("partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Bienvenido al Panel de Administración</h1>
+      </div>
+      <div class="admin-stats">
+        <a href="/admin/products" class="stat-card">
+          <i class="fas fa-boxes"></i>
+          <span>Productos</span>
+        </a>
+        <a href="/admin/categories" class="stat-card">
+          <i class="fas fa-th-large"></i>
+          <span>Categorías</span>
+        </a>
+        <a href="/admin/brands" class="stat-card">
+          <i class="fas fa-tags"></i>
+          <span>Marcas</span>
+        </a>
+        <a href="/admin/users" class="stat-card">
+          <i class="fas fa-users"></i>
+          <span>Usuarios</span>
+        </a>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<link rel="stylesheet" href="/stylesheets/product.css" />
+<script src="/javascripts/mainProduct.js" defer></script>
+<script src="/javascripts/home.js" defer></script>
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <main class="product-detail container" id="main-dark">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <% if (product.subcategories) { %>
+        <span> / </span><span><%= product.subcategories.name %></span>
+      <% } %>
+      <span> / </span><span><%= product.name %></span>
+    </nav>
+
+    <div class="product-layout">
+
+      <%
+        const imgSrc = name => name.startsWith('http') ? name : '/images/admin/productos/' + name;
+        const firstImgSrc = product.images && product.images.length > 0
+          ? imgSrc(product.images[0].name)
+          : '/images/img/placeholder.jpg';
+      %>
+
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-showcase">
+          <div id="img-showcase">
+            <% if (product.images && product.images.length > 0) { %>
+              <% product.images.forEach(img => { %>
+                <img src="<%= imgSrc(img.name) %>" alt="<%= product.name %>" />
+              <% }) %>
+            <% } else { %>
+              <img src="/images/img/placeholder.jpg" alt="<%= product.name %>" />
+            <% } %>
+          </div>
+        </div>
+
+        <% if (product.images && product.images.length > 1) { %>
+        <div class="img-select">
+          <% product.images.forEach((img, i) => { %>
+            <div class="img-item">
+              <a href="#" data-id="<%= i + 1 %>">
+                <img src="<%= imgSrc(img.name) %>" alt="<%= product.name %>" />
+              </a>
+            </div>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Product info -->
+      <div class="product-info">
+        <% if (product.product_brand) { %>
+          <span class="product-brand-tag"><%= product.product_brand.name %></span>
+        <% } %>
+
+        <h1 class="product-title"><%= product.name %></h1>
+
+        <!-- Price -->
+        <% const _discNum = parseFloat(product.discount) || 0; %>
+        <div class="price-block">
+          <% if (_discNum > 0) { %>
+            <span class="last-price">$<%= (parseFloat(product.price) * (1 + _discNum / 100)).toFixed(2) %></span>
+            <span class="new-price">$<%= product.price %></span>
+            <span class="discount-badge">-<%= _discNum %>%</span>
+          <% } else { %>
+            <span class="regular-price">$<%= product.price %></span>
+          <% } %>
+        </div>
+
+        <!-- Description & meta -->
+        <% if (product.description) { %>
+          <p class="product-desc"><%= product.description %></p>
+        <% } %>
+
+        <ul class="product-meta">
+          <% if (product.product_brand) { %>
+            <li><strong>Marca</strong><span><%= product.product_brand.name %></span></li>
+          <% } %>
+          <% if (product.subcategories) { %>
+            <li><strong>Categoría</strong><span><%= product.subcategories.name %></span></li>
+          <% } %>
+          <li>
+            <strong>Disponibilidad</strong>
+            <% if (product.stock > 0) { %>
+              <span class="in-stock">En stock (<%= product.stock %> un.)</span>
+            <% } else { %>
+              <span class="out-of-stock">Sin stock</span>
+            <% } %>
+          </li>
+        </ul>
+
+        <!-- Colour selector -->
+        <% if (product.colours && product.colours.length > 0) { %>
+        <div class="variant-group">
+          <h3>Color</h3>
+          <div class="colour-options">
+            <% product.colours.forEach(colour => { %>
+              <label class="colour-label">
+                <input type="radio" name="colour" value="<%= colour.name %>">
+                <span class="colour-btn"><%= colour.name %></span>
+              </label>
+            <% }) %>
+          </div>
+          <span class="field-error" id="err-colour"></span>
+        </div>
+        <% } %>
+
+        <!-- Size selector -->
+        <% if (product.sizes && product.sizes.length > 0) { %>
+        <div class="variant-group">
+          <h3>Talle</h3>
+          <div class="size-options">
+            <% product.sizes.forEach(size => { %>
+              <label class="size-label">
+                <input type="radio" name="size" value="<%= size.name %>">
+                <span class="size-btn"><%= size.name %></span>
+              </label>
+            <% }) %>
+          </div>
+          <span class="field-error" id="err-size"></span>
+        </div>
+        <% } %>
+
+        <!-- Qty + add to cart -->
+        <div class="qty-selector">
+          <label for="qty-input">Cantidad:</label>
+          <input type="number" id="qty-input" min="1" max="<%= product.stock %>" value="1" />
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-lg add-cart btn-add-cart"
+          data-id="<%= product.id %>"
+          data-name="<%= product.name %>"
+          data-price="<%= product.price %>"
+          data-image="<%= firstImgSrc %>"
+        >
+          <i class="fas fa-cart-plus"></i> Agregar al carrito
+        </button>
+
+        <!-- Social links -->
+        <div class="social-links">
+          <span style="font-size:.85rem;color:#666;margin-right:4px;">Seguinos:</span>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+
+  <script>
+    // Image gallery switcher
+    const imgShowcase = document.getElementById('img-showcase');
+    document.querySelectorAll('.img-select .img-item a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const idx = parseInt(link.dataset.id) - 1;
+        imgShowcase.style.transform = `translateX(-${idx * 100}%)`;
+      });
+    });
+
+    // Add to cart from detail page
+    const addCartBtn = document.querySelector('.btn-add-cart');
+    if (addCartBtn) {
+      addCartBtn.addEventListener('click', () => {
+        // Validate size and colour selection
+        let valid = true;
+        const sizeRadios   = document.querySelectorAll('input[name="size"]');
+        const colourRadios = document.querySelectorAll('input[name="colour"]');
+        const errSize   = document.getElementById('err-size');
+        const errColour = document.getElementById('err-colour');
+
+        if (sizeRadios.length > 0 && !document.querySelector('input[name="size"]:checked')) {
+          if (errSize) errSize.textContent = 'Selecciona un talle';
+          valid = false;
+        } else {
+          if (errSize) errSize.textContent = '';
+        }
+
+        if (colourRadios.length > 0 && !document.querySelector('input[name="colour"]:checked')) {
+          if (errColour) errColour.textContent = 'Selecciona un color';
+          valid = false;
+        } else {
+          if (errColour) errColour.textContent = '';
+        }
+
+        if (!valid) return;
+
+        const qty = parseInt(document.getElementById('qty-input').value) || 1;
+        const product = {
+          id:    addCartBtn.dataset.id,
+          name:  addCartBtn.dataset.name,
+          price: addCartBtn.dataset.price,
+          image: addCartBtn.dataset.image,
+          quantity: 0,
+        };
+
+        let cartItems   = JSON.parse(localStorage.getItem('productsInCart')) || {};
+        let totalCost   = parseFloat(localStorage.getItem('totalCost'))      || 0;
+        let cartNumbers = parseInt(localStorage.getItem('cartNumbers'))       || 0;
+
+        if (cartItems[product.id]) {
+          cartItems[product.id].quantity += qty;
+        } else {
+          product.quantity = qty;
+          cartItems[product.id] = product;
+        }
+
+        totalCost   += parseFloat(product.price) * qty;
+        cartNumbers += qty;
+
+        localStorage.setItem('productsInCart', JSON.stringify(cartItems));
+        localStorage.setItem('totalCost',   totalCost);
+        localStorage.setItem('cartNumbers', cartNumbers);
+
+        const badge = document.querySelector('.add-cart-icon');
+        if (badge) badge.textContent = cartNumbers;
+
+        if (typeof swal !== 'undefined') {
+          swal('¡Agregado!', `${product.name} fue añadido al carrito`, 'success');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

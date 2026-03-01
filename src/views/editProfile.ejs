@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<link rel="stylesheet" href="/stylesheets/profile.css" />
+<script src="/javascripts/home.js" defer></script>
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <main class="profile-page" id="main-dark">
+    <div class="profile-card">
+      <div class="profile-card__header"></div>
+      <div class="profile-card__body">
+        <h2 class="profile-name">Editar perfil</h2>
+
+        <form class="edit-profile-form" action="/users/profile/edit?_method=PUT" method="POST" enctype="multipart/form-data">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Nombre</label>
+              <input type="text" name="firstName" id="firstName" value="<%= user.firstName %>" placeholder="Nombre" />
+              <% if (locals.errors && errors.firstName) { %><span class="field-error"><%= errors.firstName.msg %></span><% } %>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Apellido</label>
+              <input type="text" name="lastName" id="lastName" value="<%= user.lastName %>" placeholder="Apellido" />
+              <% if (locals.errors && errors.lastName) { %><span class="field-error"><%= errors.lastName.msg %></span><% } %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dni">DNI</label>
+            <input type="text" name="dni" id="dni" value="<%= user.dni || '' %>" placeholder="Número de DNI" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input type="tel" name="phone" id="phone" value="<%= user.phone || '' %>" placeholder="011 1234-5678" />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Dirección</label>
+            <input type="text" name="address" id="address" value="<%= user.address || '' %>" placeholder="Av. Ejemplo 1234" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="postalcode">Código postal</label>
+              <input type="number" name="postalcode" id="postalcode" value="<%= user.postalcode || '' %>" placeholder="C1043" />
+            </div>
+            <div class="form-group">
+              <label for="province">Provincia</label>
+              <input type="text" name="province" id="province" value="<%= user.province || '' %>" placeholder="Buenos Aires" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="city">Localidad</label>
+            <input type="text" name="city" id="city" value="<%= user.city || '' %>" placeholder="CABA" />
+          </div>
+
+          <div class="form-group">
+            <label for="avatar">Cambiar foto de perfil</label>
+            <input type="file" name="avatar" id="avatar" accept="image/*" />
+          </div>
+
+          <div class="profile-actions">
+            <button type="submit" class="btn btn-accent">
+              <i class="fas fa-save"></i> Guardar cambios
+            </button>
+            <a href="/users/profile" class="btn btn-outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+</body>
+</html>

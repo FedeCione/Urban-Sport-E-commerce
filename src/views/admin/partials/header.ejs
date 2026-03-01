@@ -1,0 +1,15 @@
+<header class="admin-header">
+  <label for="nav-toggle-admin" class="sidebar-toggle">
+    <i class="fas fa-angles-left"></i>
+  </label>
+  <h2>Panel de Administración</h2>
+  <div class="user-admin">
+    <img
+      src="<%= session.user.avatar ? '/images/users/' + session.user.avatar : '/images/img/avatar-default.svg' %>"
+      alt="Avatar"
+      class="rounded-circle"
+      onerror="this.onerror=null;this.src='/images/img/avatar-default.svg'"
+    />
+    <span><%= session.user.firstName %></span>
+  </div>
+</header>

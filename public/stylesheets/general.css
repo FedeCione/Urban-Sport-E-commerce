@@ -1,0 +1,232 @@
+/* ── General reset & utilities ─────────────────────────────────── */
+@import url('/stylesheets/home-header.css');
+@import url('/stylesheets/home-footer.css');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: var(--canvas);
+  color: var(--ink-1);
+  padding-top: var(--header-h);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main,
+body > .checkout-main,
+body > #main-dark {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover { color: var(--brand); }
+
+ul { list-style: none; }
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 8px var(--space-md);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.btn-primary:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.btn-accent {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.btn-accent:hover { opacity: 0.85; color: #fff; }
+
+.btn-outline {
+  background: var(--surface-2);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.btn-outline:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-dark {
+  background: transparent;
+  color: var(--ink-1);
+  border-color: var(--border-default);
+}
+.btn-dark:hover {
+  background: var(--surface-2);
+  color: var(--ink-1);
+  border-color: var(--border-emphasis);
+}
+
+.btn-lg {
+  padding: 12px var(--space-xl);
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+  display: flex;
+}
+
+/* ── Section title ─────────────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin: var(--space-lg) auto var(--space-xl);
+  position: relative;
+  padding-bottom: var(--space-sm);
+  color: var(--ink-1);
+}
+
+.section-title::after {
+  content: '';
+  background: var(--brand);
+  width: 28px;
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── Form groups (shared across auth/checkout/admin) ─────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px var(--space-md);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-family: var(--font-roboto);
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--surface-1);
+  color: var(--ink-1);
+}
+
+.form-group input::placeholder,
+.form-group select::placeholder,
+.form-group textarea::placeholder {
+  color: var(--ink-3);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--brand);
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--error);
+  min-height: 16px;
+}
+
+/* ── Error page ──────────────────────────────────────────────────── */
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.error-page .error-code {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.error-page h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: var(--space-md) 0 var(--space-sm);
+  color: var(--ink-1);
+}
+
+.error-page p {
+  color: var(--ink-2);
+  margin-bottom: var(--space-lg);
+}
+
+.error-page .btn { margin-top: var(--space-sm); }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<link rel="stylesheet" href="/stylesheets/profile.css" />
+<script src="/javascripts/home.js" defer></script>
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <main class="profile-page" id="main-dark">
+    <div class="profile-card">
+      <div class="profile-card__header"></div>
+
+      <div class="profile-card__body">
+        <div class="profile-avatar-wrap">
+          <img
+            class="profile-avatar"
+            src="<%= session.user.avatar ? '/images/users/' + session.user.avatar : '/images/img/avatar-default.svg' %>"
+            alt="Avatar de <%= user.firstName %>"
+            onerror="this.onerror=null;this.src='/images/img/avatar-default.svg'"
+          />
+        </div>
+
+        <h2 class="profile-name"><%= user.firstName %> <%= user.lastName %></h2>
+
+        <dl class="info-list">
+          <dt>Email</dt>
+          <dd><%= user.email || '—' %></dd>
+
+          <dt>Teléfono</dt>
+          <dd><%= user.phone || '—' %></dd>
+
+          <dt>DNI</dt>
+          <dd><%= user.dni || '—' %></dd>
+
+          <dt>Dirección</dt>
+          <dd><%= user.address || '—' %></dd>
+
+          <dt>Código postal</dt>
+          <dd><%= user.postalcode || '—' %></dd>
+
+          <dt>Provincia</dt>
+          <dd><%= user.province || '—' %></dd>
+
+          <dt>Localidad</dt>
+          <dd><%= user.city || '—' %></dd>
+        </dl>
+
+        <div class="profile-actions">
+          <a href="/users/profile/edit" class="btn btn-accent">
+            <i class="fas fa-edit"></i> Editar perfil
+          </a>
+          <a href="/users/logout" class="btn btn-outline">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+</body>
+</html>

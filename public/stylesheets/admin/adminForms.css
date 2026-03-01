@@ -1,0 +1,180 @@
+/* ── Admin forms & shared components ─────────────────────────────── */
+
+/* Form card */
+.form-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 680px;
+}
+
+.form-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-1);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--brand);
+}
+
+/* Form layout */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-roboto);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px var(--space-md);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-roboto);
+  color: var(--ink-1);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--surface-2);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--ink-3); }
+
+.form-group select option {
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input[type="file"] {
+  padding: var(--space-sm);
+  border-style: dashed;
+  border-color: var(--border-emphasis);
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.form-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.form-group .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-direction: row;
+}
+
+/* Two-col form row */
+.form-row {
+  display: flex;
+  gap: var(--space-md);
+}
+.form-row .form-group { flex: 1; }
+
+/* Error spans */
+.field-error,
+.text-danger {
+  font-size: 0.8rem;
+  color: var(--error);
+  min-height: 16px;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: var(--space-sm);
+}
+
+/* Admin buttons */
+.btn-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 9px var(--space-lg);
+  background: var(--brand);
+  color: #fff;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.btn-admin:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+.btn-admin-secondary {
+  background: transparent;
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.btn-admin-secondary:hover { background: var(--brand); color: #fff; }
+
+/* Image preview in form */
+#img-preview,
+.admin-img-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-default);
+  display: block;
+}
+
+/* Images file input section */
+#images-files {
+  text-align: center;
+  padding-top: var(--space-sm);
+}
+
+/* Select styling */
+select {
+  color: var(--ink-1);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .form-card { padding: var(--space-lg); }
+  .form-row { flex-direction: column; }
+}

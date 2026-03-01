@@ -1,0 +1,55 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="admin-page-header">
+        <h1>Marcas</h1>
+        <form class="search-form-inline" action="/admin/brands/search" method="GET">
+          <div class="search-wrapper">
+            <input type="text" name="name" placeholder="Buscar marca…" />
+            <button type="submit"><i class="fas fa-search"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% brands.forEach(brand => { %>
+            <tr>
+              <td><%= brand.id %></td>
+              <td><%= brand.name %></td>
+              <td class="actions-cell">
+                <a href="/admin/brands/edit/<%= brand.id %>?_method=PUT" class="btn-edit">
+                  <i class="fas fa-edit"></i> Editar
+                </a>
+                <form action="/admin/brands/delete/<%= brand.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar marca?')">
+                    <i class="fas fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total: <strong><%= brands.length %></strong> marcas</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

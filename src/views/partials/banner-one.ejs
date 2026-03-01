@@ -1,0 +1,21 @@
+<section class="banner">
+  <% if (locals.carousel && carousel.length > 0) { %>
+    <% carousel.forEach(slide => { %>
+      <div class="slides fade">
+        <img src="/images/banners/<%= slide.image %>" alt="Banner Urban-Sport" loading="lazy" />
+      </div>
+    <% }) %>
+
+    <!-- Prev / Next -->
+    <button class="prev" onclick="plusSlides(-1)" aria-label="Anterior">&#10094;</button>
+    <button class="next" onclick="plusSlides(1)" aria-label="Siguiente">&#10095;</button>
+
+    <!-- Dots -->
+    <div class="dots">
+      <% carousel.forEach((slide, index) => { %>
+        <span class="dot<%= index === 0 ? ' dot-active' : '' %>"
+              onclick="currentSlide(<%= index + 1 %>)"></span>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

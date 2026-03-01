@@ -1,0 +1,33 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="form-card">
+        <h2>Editar Rol — Usuario #<%= user.id %></h2>
+        <form class="admin-form" action="/admin/users/edit/<%= user.id %>?_method=PUT" method="POST">
+          <div class="form-group">
+            <label for="roleId">Rol</label>
+            <select name="roleId" id="roleId">
+              <% if (user.roleId == 1) { %>
+                <option value="1" selected>Administrador</option>
+                <option value="0">Usuario</option>
+              <% } else { %>
+                <option value="1">Administrador</option>
+                <option value="0" selected>Usuario</option>
+              <% } %>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-admin"><i class="fas fa-save"></i> Guardar</button>
+            <a href="/admin/users" class="btn-admin-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

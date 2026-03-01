@@ -1,0 +1,9 @@
+/* ── Forgot password — same auth-card pattern ────────────────────── */
+@import url('/stylesheets/login.css');
+
+.auth-card p {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}

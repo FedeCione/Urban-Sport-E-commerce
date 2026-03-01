@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<link rel="stylesheet" href="/stylesheets/login.css" />
+<script src="/javascripts/home.js" defer></script>
+<script src="/javascripts/hiddenEye.js" defer></script>
+<script src="/javascripts/validationLogin.js" defer></script>
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <main class="auth-page" id="main-dark">
+    <div class="auth-card">
+      <img class="auth-logo" src="/images/img/logo.png" alt="Urban-Sport" />
+      <h2>Iniciar sesión</h2>
+
+      <form class="auth-form" action="/users/login" method="POST" id="form">
+
+        <div class="form-group">
+          <label for="correo">Email</label>
+          <div class="controls">
+            <input type="email" name="email" id="correo" placeholder="tu@email.com" />
+            <i class="isEmail far"></i>
+          </div>
+          <span id="errorEmail" class="text-danger"></span>
+          <% if (locals.errors && errors.email) { %>
+            <small class="text-danger"><%= errors.email.msg %></small>
+          <% } %>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <div class="controls">
+            <input type="password" name="password" id="password" placeholder="Tu contraseña" />
+            <i class="isPass far fa-eye" id="visibilityBtn"></i>
+          </div>
+          <span id="errorPass" class="text-danger"></span>
+          <% if (locals.errors && errors.password) { %>
+            <small class="text-danger"><%= errors.password.msg %></small>
+          <% } %>
+        </div>
+
+        <% if (locals.errorMsg) { %>
+          <small class="text-danger"><%= errorMsg %></small>
+        <% } %>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:400;">
+          <input type="checkbox" name="remember" /> Recordarme
+        </label>
+
+        <button class="btn-submit" type="submit">Ingresar</button>
+        <span id="errorForm" class="text-danger"></span>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿No tenés cuenta? <a href="/users/register">Registrate</a></p>
+        <p><a href="/users/olvidecuenta">Olvidé mi contraseña</a></p>
+      </div>
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+</body>
+</html>

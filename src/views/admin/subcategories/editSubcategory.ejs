@@ -1,0 +1,37 @@
+<%- include("../partials/head.ejs") %>
+<body>
+<%- include("../partials/dashboard.ejs") %>
+<div class="admin-content">
+  <%- include("../partials/header.ejs") %>
+  <div class="admin-main">
+    <main class="admin-content-inner">
+      <div class="form-card">
+        <h2>Editar Subcategoría</h2>
+        <form class="admin-form" action="/admin/subcategories/edit/<%= subcategory.id %>?_method=PUT" method="POST">
+          <div class="form-group">
+            <label for="subcategory-name">Nombre</label>
+            <input type="text" name="name" id="subcategory-name" placeholder="Nombre de la subcategoría"
+                   value="<%= subcategory.name %>" required />
+            <% if (locals.errors && errors.name) { %><span class="field-error"><%= errors.name.msg %></span><% } %>
+          </div>
+          <div class="form-group">
+            <label for="categoria-producto">Categoría</label>
+            <select name="category" id="categoria-producto" class="categorySelect">
+              <% categories.forEach(category => { %>
+                <option value="<%= category.id %>" <%= subcategory.categoryId == category.id ? 'selected' : '' %>>
+                  <%= category.name %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-admin"><i class="fas fa-save"></i> Guardar</button>
+            <a href="/admin/subcategories" class="btn-admin-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

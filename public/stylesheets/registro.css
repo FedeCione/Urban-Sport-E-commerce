@@ -1,0 +1,38 @@
+/* ── Register page — same auth-card pattern as login ─────────────── */
+@import url('/stylesheets/login.css');
+
+/* Avatar upload preview */
+.avatar-upload-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Wider card for register form */
+.auth-card.auth-card--wide {
+  max-width: 520px;
+}
+
+/* Two-column row inside form */
+.form-row {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.form-row .form-group { flex: 1; }
+
+/* Terms */
+.auth-terms {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Light override */
+#main-dark.light .auth-terms { color: #888; }
+
+@media (max-width: 576px) {
+  .form-row { flex-direction: column; }
+}

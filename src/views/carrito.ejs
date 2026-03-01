@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include("partials/head.ejs") %>
+<link rel="stylesheet" href="/stylesheets/carrito.css" />
+
+<body>
+  <%- include("partials/header.ejs") %>
+  <%- include("partials/darkMode.ejs") %>
+
+  <main class="cart-page container" id="main-dark">
+    <h1>Mi Carrito</h1>
+
+    <div class="cart-layout">
+      <!-- Items column -->
+      <div class="cart-items-col">
+        <!-- Empty cart message (shown by JS) -->
+        <div id="empty-cart-msg" style="display:none;">
+          <i class="fas fa-shopping-cart"></i>
+          <h3>Tu carrito está vacío</h3>
+          <a href="/" class="btn btn-accent">Ver productos</a>
+        </div>
+
+        <!-- Cart table (populated by cartShopping.js) -->
+        <table id="cart-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Summary sidebar -->
+      <aside class="cart-summary" id="cart-total-section">
+        <h3>Resumen</h3>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="final-price">$0</span>
+        </div>
+        <button type="button" id="btn-checkout" class="btn btn-primary btn-block">
+          <i class="fas fa-credit-card"></i> Ir a pagar
+        </button>
+        <a href="/" class="btn btn-outline btn-block" style="margin-top:8px;">
+          Seguir comprando
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+
+  <script src="/javascripts/home.js"></script>
+  <script src="/javascripts/cartShopping.js"></script>
+</body>
+</html>

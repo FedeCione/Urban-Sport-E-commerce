@@ -1,0 +1,276 @@
+/* ── Home page ───────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@300;400;500;700&display=swap');
+@import url('/stylesheets/general.css');
+@import url('/stylesheets/modal.css');
+
+/* ── Filter bar ─────────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin: var(--space-lg) auto;
+  max-width: 960px;
+}
+
+.filter-bar select,
+.filter-bar input[type="text"] {
+  padding: 8px var(--space-md);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-roboto);
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+
+.filter-bar select::placeholder,
+.filter-bar input[type="text"]::placeholder { color: var(--ink-3); }
+
+.filter-bar select:focus,
+.filter-bar input[type="text"]:focus {
+  border-color: var(--brand);
+}
+
+/* Fix default select arrow color on dark bg */
+.filter-bar select option {
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+
+.filter-bar .btn-clear {
+  background: var(--surface-3);
+  color: var(--ink-2);
+  border-color: var(--border-default);
+}
+.filter-bar .btn-clear:hover {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+/* ── Product section & grid ─────────────────────────────────────── */
+.product-section {
+  padding: 0 var(--space-md) var(--space-2xl);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ── Product card ─────────────────────────────────────────────────── */
+.product-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.product-card:hover {
+  border-color: var(--border-emphasis);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px var(--brand-glow);
+}
+
+.card-img-link {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-2);
+}
+
+.card-img-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .card-img-link img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* card-desc hidden — name + price is enough on dark */
+.card-desc { display: none; }
+
+.card-price-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+
+.card-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.card-orig-price {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.discount-badge {
+  background: var(--brand);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-roboto);
+  white-space: nowrap;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.card-actions .btn {
+  flex: 1;
+  padding: 7px var(--space-sm);
+  font-size: 0.78rem;
+}
+
+/* No products */
+.no-products-msg {
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 1.1rem;
+  padding: var(--space-2xl) var(--space-md);
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+/* ── Banner strip ────────────────────────────────────────────────── */
+.banner-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-1);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  padding: var(--space-xl) var(--space-md);
+  margin: var(--space-xl) 0;
+  text-align: center;
+}
+
+.banner-strip h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  color: var(--ink-1);
+  margin-bottom: var(--space-sm);
+}
+
+.banner-strip p { color: var(--ink-2); }
+
+/* ── Social media bar ────────────────────────────────────────────── */
+.social-media {
+  background: var(--surface-2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.social-media a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--ink-2);
+  border: 1.5px solid var(--border-default);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.social-media a:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--brand-glow);
+}
+
+/* ── No results ─────────────────────────────────────────────────── */
+.no-results {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+.no-results h3 { font-size: 1.3rem; margin-bottom: var(--space-md); color: var(--ink-2); }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-md); }
+}
+
+/* ── Light theme overrides ───────────────────────────────────────── */
+#main-dark.light .filter-bar { background: #f4f6f9; border-color: #e0e0e0; }
+#main-dark.light .filter-bar select,
+#main-dark.light .filter-bar input[type="text"] { background: #fff; border-color: #ddd; color: #252525; }
+#main-dark.light .filter-bar select option { background: #fff; color: #252525; }
+
+#main-dark.light .product-card { background: #fff; border-color: #eee; }
+#main-dark.light .product-card:hover { border-color: #ccc; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+#main-dark.light .card-img-link { background: #f5f5f5; }
+#main-dark.light .card-name { color: #252525; }
+#main-dark.light .card-price { color: var(--brand); }
+
+#main-dark.light .banner-strip { background: #fff; border-color: #eee; }
+#main-dark.light .banner-strip h2 { color: #252525; }
+#main-dark.light .banner-strip p { color: #666; }
+
+#main-dark.light .social-media { background: #f4f6f9; }
+#main-dark.light .social-media a { color: #666; border-color: #ddd; }
+#main-dark.light .social-media a:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-glow); }
+
+#main-dark.light .no-results h3 { color: #555; }
+#main-dark.light .no-products-msg { color: #888; }

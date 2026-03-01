@@ -1,0 +1,91 @@
+<!------------- HEADER -------------------->
+<header class="site-header" id="header-dark">
+  <div class="header-inner">
+
+    <!-- Hamburger (mobile) -->
+    <button class="toggle-nav" onclick="openNav()" aria-label="Abrir menú">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="logo">
+      <img src="/images/img/logo.png" alt="Urban-Sport" />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="main-nav" aria-label="Categorías">
+      <ul>
+        <% (locals.allCategories || locals.categories || []).forEach(cat => { %>
+          <li><a href="/?category=<%= cat.name %>"><%= cat.name %></a></li>
+        <% }) %>
+      </ul>
+    </nav>
+
+    <!-- Search -->
+    <form class="search-form" action="/search" method="get" role="search">
+      <input type="text" name="keywords" placeholder="Buscar productos…" aria-label="Buscar" />
+      <button type="submit" aria-label="Buscar"><i class="fas fa-search"></i></button>
+    </form>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <% if (locals.session && session.user) { %>
+        <div style="position:relative;">
+          <img
+            src="<%= session.user.avatar ? '/images/users/' + session.user.avatar : '/images/img/avatar-default.svg' %>"
+            alt="Avatar"
+            class="rounded-circle"
+            onclick="openOverlayUl()"
+            onerror="this.onerror=null;this.src='/images/img/avatar-default.svg'"
+          />
+        </div>
+        <%- include('./modalSession.ejs') %>
+
+        <% if (session.user.roleId === 1) { %>
+          <span class="container_btn">
+            <a href="/admin"><i class="fas fa-tools"></i> Admin</a>
+          </span>
+        <% } %>
+      <% } else { %>
+        <button class="icon-btn" onclick="openOverlayUl()" aria-label="Iniciar sesión">
+          <i class="fas fa-user"></i>
+        </button>
+        <%- include('./modal.ejs') %>
+      <% } %>
+
+      <!-- Dark mode toggle -->
+      <button class="theme-toggle" id="dark-mode" aria-label="Cambiar modo">
+        <span><i class="fas fa-sun"></i></span>
+      </button>
+
+      <!-- Cart -->
+      <a href="/products/carrito" class="cart-btn" aria-label="Carrito">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="add-cart-icon cart-badge">0</span>
+      </a>
+    </div>
+
+  </div><!-- /header-inner -->
+</header>
+
+<!-- Mobile overlay nav -->
+<div id="myNav" class="mobile-overlay">
+  <div class="overlay-header">
+    <img src="/images/img/logo.png" alt="Urban-Sport" />
+    <button class="closebtn" onclick="closeNav()" aria-label="Cerrar menú">&times;</button>
+  </div>
+  <nav class="overlay-content">
+    <a href="/" onclick="closeNav()"><i class="fas fa-home"></i> Inicio</a>
+    <% (locals.allCategories || locals.categories || []).forEach(cat => { %>
+      <a href="/?category=<%= cat.name %>" onclick="closeNav()"><%= cat.name %></a>
+    <% }) %>
+    <a href="/products/carrito" onclick="closeNav()"><i class="fas fa-shopping-cart"></i> Carrito</a>
+    <% if (locals.session && session.user) { %>
+      <a href="/users/profile" onclick="closeNav()"><i class="fas fa-user"></i> Mi perfil</a>
+      <a href="/users/logout" onclick="closeNav()"><i class="fas fa-sign-out-alt"></i> Salir</a>
+    <% } else { %>
+      <a href="/users/login" onclick="closeNav()"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
+      <a href="/users/register" onclick="closeNav()"><i class="fas fa-user-plus"></i> Registrarme</a>
+    <% } %>
+  </nav>
+</div>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head') %>
+<link rel="stylesheet" href="/stylesheets/results.css" />
+<script src="/javascripts/home.js" defer></script>
+
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main-dark">
+    <div class="results-header container">
+      <h2>Resultados para: "<strong><%= search %></strong>"</h2>
+    </div>
+
+    <% if (resultSearch && resultSearch.length > 0) { %>
+      <% const products = resultSearch; %>
+      <%- include('partials/productMain') %>
+    <% } else { %>
+      <div class="no-results">
+        <i class="fas fa-search"></i>
+        <h3>No hay productos que coincidan con "<%= search %>"</h3>
+        <a href="/" class="btn btn-accent">Volver al inicio</a>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,60 @@
+module.exports = (sequelize, dataTypes) => {
+  const alias = 'Users';
+
+  const cols = {
+    id: {
+      type: dataTypes.INTEGER(11).UNSIGNED,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    firstName: {
+      type: dataTypes.STRING(45),
+      allowNull: false,
+    },
+    lastName: {
+      type: dataTypes.STRING(60),
+      allowNull: false,
+    },
+    email: {
+      type: dataTypes.STRING(65),
+      allowNull: false,
+    },
+    password: {
+      type: dataTypes.STRING(70),
+      allowNull: false,
+    },
+    phone: {
+      type: dataTypes.STRING(45),
+    },
+    address: {
+      type: dataTypes.STRING(100),
+    },
+    roleId: {
+      type: dataTypes.INTEGER(2).UNSIGNED,
+      defaultValue: 0,
+    },
+    province: {
+      type: dataTypes.STRING(100),
+    },
+    city: {
+      type: dataTypes.STRING(45),
+    },
+    avatar: {
+      type: dataTypes.STRING(100),
+    },
+    dni: {
+      type: dataTypes.STRING(15),
+    },
+    postalcode: {
+      type: dataTypes.INTEGER(11),
+    },
+  };
+  const config = {
+    tableName: 'users',
+    timestamps: false,
+  };
+
+  const User = sequelize.define(alias, cols, config);
+  return User;
+};
